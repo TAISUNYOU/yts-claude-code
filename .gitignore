@@ -1,0 +1,15 @@
+# Local backup of the proxy's original git history (not for upload)
+.git_backup/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

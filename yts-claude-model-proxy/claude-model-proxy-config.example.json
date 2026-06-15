@@ -1,0 +1,9 @@
+{
+  "port": 6522,
+  "models": {
+    "QWEN-3.6-35B": { "base_url": "http://common.aaa.com", "api_key": "sk-corp-key-001", "model_name": "qwen-3.6-35b" },
+    "GLM-5.1": { "base_url": "http://common.aaa.com", "api_key": "sk-corp-key-001", "model_name": "glm-5.1" },
+    "KIMI-2.6": { "base_url": "http://common.aaa.com", "api_key": "sk-corp-key-001", "model_name": "kimi-k2.6" },
+    "QWEN-3.6-35B(Design)": { "base_url": "http://10.1.2.3:8080", "api_key": "sk-corp-key-002", "model_name": "qwen-3.6-35b" }
+  }
+}
