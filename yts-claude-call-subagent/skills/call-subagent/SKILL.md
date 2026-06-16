@@ -35,7 +35,7 @@ Ask **one question at a time**. Wait for the user's answer before asking the nex
 
 Decide how many subagents are needed — use your judgment, there is no fixed rule.
 
-A good signal for splitting: if the work has clearly distinct steps where one step's output feeds directly into the next, split them into separate tasks.
+A good signal for splitting: if the work has clearly distinct steps where one step's output feeds directly into the next, split them into separate tasks. Do not split independent work — run it in a single subagent. Default to a single subagent unless a dependency chain exists.
 
 For each task, define:
 - **Goal:** what this task must accomplish
@@ -64,9 +64,13 @@ For each task, construct a self-contained prompt using this template. Fill in ev
 [이전 단계 결과]
 <이전 subagent의 출력 결과 — 첫 번째 task라면 이 섹션 전체 생략>
 
+If the previous output is long, summarize the relevant parts and note that it was truncated.
+
 [완료 기준]
 <무엇을 완료했을 때 이 task가 끝났다고 볼 수 있는지>
 ```
+
+> **Language note:** The section labels above (`[역할]`, `[업무 목표]`, etc.) are examples. Translate them to match the language of the user's request when building the actual prompt.
 
 **Do NOT include in the prompt:**
 - The conversation history between main agent and user
@@ -96,6 +100,8 @@ After all subagents complete:
 1. **Review:** Did each task meet its completion criteria? Were there errors or incomplete results?
 2. **If a subagent failed or produced incomplete results:** Report the failure to the user and ask whether to retry.
 3. **Report to the user** using this format:
+
+Render this report in the language of the user's request.
 
 ```
 ✅ 완료: <업무를 한 줄로 요약>
