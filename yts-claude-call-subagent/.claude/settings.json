@@ -1,0 +1,8 @@
+{
+  "skills": [
+    {
+      "name": "call-subagent",
+      "path": "skills/call-subagent/SKILL.md"
+    }
+  ]
+}
